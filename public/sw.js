@@ -1,0 +1,1 @@
+const CACHE='krishi-shell-v1';self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./','index.html','style.css','app.js','assets/field0.jpg']))));self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).pathname.endsWith('api.php'))return;e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)))});

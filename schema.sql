@@ -1,0 +1,5 @@
+CREATE DATABASE IF NOT EXISTS krishirakshak CHARACTER SET utf8mb4;
+USE krishirakshak;
+CREATE TABLE IF NOT EXISTS users(id INT AUTO_INCREMENT PRIMARY KEY,name VARCHAR(100),email VARCHAR(150) UNIQUE,password VARCHAR(255),role ENUM('farmer','ngo','insurer','government') NOT NULL);
+CREATE TABLE IF NOT EXISTS claims(id INT AUTO_INCREMENT PRIMARY KEY,user_id INT NOT NULL, token VARCHAR(80) UNIQUE,crop VARCHAR(80),district VARCHAR(100),incident VARCHAR(80),incident_date DATE,area DECIMAL(10,2),description TEXT,lat DECIMAL(10,7) NULL,lng DECIMAL(10,7) NULL,device_time VARCHAR(50),photo VARCHAR(100),photo_hash CHAR(64),duplicate_flag BOOLEAN DEFAULT FALSE,status ENUM('Submitted','Correction requested','Verified','Approved','Rejected') DEFAULT 'Submitted',assessment TEXT,weather TEXT,created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,FOREIGN KEY(user_id) REFERENCES users(id));
+CREATE TABLE IF NOT EXISTS reviews(id INT AUTO_INCREMENT PRIMARY KEY,claim_id INT,user_id INT,status VARCHAR(40),remarks TEXT,created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,FOREIGN KEY(claim_id) REFERENCES claims(id),FOREIGN KEY(user_id) REFERENCES users(id));
