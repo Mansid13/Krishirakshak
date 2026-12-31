@@ -1,4 +1,26 @@
+storage/*
+!storage/.gitkeep
 .env
 .env.*
-storage/
+!.env.example
+config.local.php
+
+# Uploaded files and runtime storage
+/storage/
+
+# Database backups
+/backups/
+*.bak
+*.dump
+
+# Temporary API testing files
+test_groq.php
+test_gemini.php
+# Logs
 *.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+/start-local.ps1
